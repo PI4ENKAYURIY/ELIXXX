@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg text-zinc-200 font-sans antialiased; }
+  * { scrollbar-width: thin; scrollbar-color: #2e2e3a transparent; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand/70; }
+  input[type='color'] { @apply cursor-pointer bg-transparent p-0 border-0; }
+  select option { @apply bg-panel2; }
+}
+
+/* Повторювані елементи інтерфейсу — змінюйте вигляд усіх кнопок/полів тут */
+@layer components {
+  .card { @apply rounded-xl border border-line bg-panel; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-panel2 px-3.5 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-600 hover:bg-[#20202a] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply border-brand bg-brand text-white hover:border-brand-soft hover:bg-brand-soft; }
+  .btn-danger { @apply text-red-400 hover:border-red-500/50 hover:bg-red-500/10; }
+  .btn-ghost { @apply border-transparent bg-transparent hover:bg-panel2; }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+  .btn-icon { @apply p-2; }
+  .input { @apply w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-brand/60 focus:outline-none; }
+  .label { @apply mb-1.5 block text-xs font-medium text-zinc-400; }
+  .chip { @apply inline-flex items-center gap-1 rounded-md border border-line bg-panel2 px-2 py-0.5 text-xs text-zinc-300; }
+  .chip-active { @apply border-brand/60 bg-brand/15 text-brand-soft; }
+  .tab { @apply rounded-lg border border-line px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:text-zinc-100; }
+  .tab-active { @apply border-brand/60 bg-brand/10 text-brand-soft; }
+}
